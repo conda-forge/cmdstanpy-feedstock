@@ -1,5 +1,5 @@
 {% set name = "cmdstanpy" %}
-{% set version = "1.3.2" %}
+{% set version = "2.0.0" %}
 
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/stan-dev/cmdstanpy/archive/v{{ version }}.tar.gz
-  sha256: 0bc4a9ff0991f4e77d3eef4d6828619f4ec862d92deaef0cd4c868040e69bab5
+  sha256: 3f387d969379a4fd57ba13c336c392f93802645adcf7b5c16aadc853ee5a4e9f
 
 build:
   number: 0
@@ -30,6 +30,7 @@ requirements:
     - cmdstan
     - tqdm
     - stanio >=0.4.0,<2.0.0
+    - pydantic >=2.5
 
 test:
   requires:
