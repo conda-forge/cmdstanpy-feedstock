@@ -6,7 +6,7 @@ bernoulli_stan = os.path.join(cmdstan_path(), 'examples', 'bernoulli', 'bernoull
 bernoulli_data = os.path.join(cmdstan_path(), 'examples', 'bernoulli', 'bernoulli.data.json')
 
 # instantiate a model; compiles the Stan program by default
-bernoulli_model = CmdStanModel(stan_file=bernoulli_stan)
+bernoulli_model = CmdStanModel(bernoulli_stan)
 
 # obtain a posterior sample from the model conditioned on the data
 bernoulli_fit = bernoulli_model.sample(chains=4, data=bernoulli_data)
@@ -16,7 +16,7 @@ bernoulli_fit.summary()
 
 # test with threading
 # instantiate a model; compiles the Stan program by default
-bernoulli_model = CmdStanModel(stan_file=bernoulli_stan, compile='force', cpp_options={'STAN_THREADS':True})
+bernoulli_model = CmdStanModel(bernoulli_stan, force_compile=True, cpp_options={'STAN_THREADS':True})
 
 # obtain a posterior sample from the model conditioned on the data
 bernoulli_fit = bernoulli_model.sample(chains=4, data=bernoulli_data, parallel_chains=2)
